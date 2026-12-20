@@ -94,61 +94,41 @@
   <div class="wrap">
     <p class="eyebrow">Method</p>
     <h2>Predict the expansion, then generate</h2>
+    <p class="mlead">MolWorld keeps a <b>molecule-transfer graph</b>: molecules connected by verified
+      MMP edges, starting from a set of known compounds. Each round it decides which part of the
+      graph to expand, generates new molecules there, and keeps only those that connect back. The
+      key question is <b>where to expand</b>: trying every option with the real oracle is far too
+      expensive, so a learned world model predicts what each expansion would add before anything
+      is generated.</p>
 
-    <div class="panel">
+    <figure class="mfig">
+      <img src="static/images/molworld-framework-v6.png" alt="The MolWorld framework: world model-guided context selection, a context-conditioned generator, and MMP-verified graph update.">
+      <figcaption>One round of MolWorld: score candidate contexts with the world model, generate
+        from the top-ranked ones, then keep only the candidates that pass validity, property
+        evaluation and MMP verification.</figcaption>
+    </figure>
+
+    <div class="msteps">
       <div>
-        <h3 class="ph">The setting: a growing molecule-transfer graph</h3>
-        <p>MolWorld keeps a graph of molecules connected by verified MMP edges, starting from a
-          set of known compounds. Each round it decides which part of the graph to expand,
-          generates new molecules there, and keeps only those that connect back.</p>
-        <div class="setup">
-          <div><b>State</b><span>The current graph.</span></div>
-          <div><b>Action</b><span>A small connected subgraph (a context) to expand.</span></div>
-          <div><b>Transition</b><span>New molecules linked back by verified MMP edges.</span></div>
-        </div>
+        <h3><span>1</span>World model-guided context selection</h3>
+        <p>Candidate contexts, small connected subgraphs, are sampled from the current graph.
+          The <b>molecule world model</b> predicts in latent space what expanding each one would
+          add. These dynamics are shared across all properties; a small <b>property scorer</b>,
+          the only part trained per target, ranks the predictions and keeps the top contexts.</p>
       </div>
-    </div>
-
-    <p class="round">One round has three steps</p>
-
-    <div class="mod m1">
-      <div class="mh"><span class="k">1</span>Choose where to expand: world model-guided context selection</div>
-      <div class="split" style="--img:58%">
-        <img src="static/images/fw-select.png" alt="Candidate contexts pass through graph and anchor encoders; a dynamics model predicts each expansion and a property scorer selects the top contexts.">
-        <ul>
-          <li>Candidate contexts are sampled from the current graph.</li>
-          <li>The <b>world model</b> predicts, in latent space, what expanding each context
-            would add. This part is <b>shared across all properties</b>.</li>
-          <li>A small <b>property scorer</b> ranks those predictions and keeps the top-ranked
-            contexts. Only this scorer is trained per target.</li>
-        </ul>
+      <div>
+        <h3><span>2</span>Context-conditioned generator</h3>
+        <p>A T5 encoder–decoder with a GNN fusion module reads the molecules and MMP relations
+          inside each selected context, and proposes new molecules that continue the local edit
+          pattern, so candidates are close neighbours of the context rather than unrelated
+          structures.</p>
       </div>
-    </div>
-
-    <div class="mod m2">
-      <div class="mh"><span class="k">2</span>Generate: context-conditioned generator</div>
-      <div class="split" style="--img:24%">
-        <img src="static/images/fw-generate.png" alt="Selected contexts are encoded with graph fusion and decoded into candidate molecules.">
-        <ul>
-          <li>The generator reads the molecules and MMP relations inside each selected
-            context.</li>
-          <li>It proposes new molecules that continue the local edit pattern, so candidates
-            are close neighbours of the context, not unrelated structures.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="mod m3">
-      <div class="mh"><span class="k">3</span>Verify and grow the graph</div>
-      <div class="stack">
-        <img src="static/images/fw-update.png" alt="Candidates go through validity check, property evaluation and MMP validation before the graph is updated.">
-        <ul class="cols">
-          <li>Candidates are checked for validity, deduplicated and scored by the property
-            oracle.</li>
-          <li>A candidate joins the graph only if an MMP edge to an existing molecule is
-            verified, so every molecule stays reachable.</li>
-          <li>The updated graph is the starting point for the next round.</li>
-        </ul>
+      <div>
+        <h3><span>3</span>Verified graph update</h3>
+        <p>Candidates are checked for validity, deduplicated and scored by the oracle. A candidate
+          joins the graph only if an MMP edge to an existing molecule is verified, so every
+          molecule stays reachable from the initial set. The updated graph starts the next
+          round.</p>
       </div>
     </div>
   </div>
@@ -264,50 +244,27 @@
         screened in practice, and every oracle call is expensive. We use three TDC docking
         targets with the AutoDock Vina backend and only 1,000 oracle calls; lower scores are
         better throughout.</p>
-      <div class="answer"><b>Answer: yes.</b> MolWorld attains the best AUC@10 and AUC@100
-        on A2AR, DRD3 and EGFR, while its isolated ratio stays between 0.12 and 0.16, compared
-        with 0.77 to 0.83 for GraphGA and MOLLEO.</div>
-      <div class="scroll">
-      <table>
-        <thead>
-          <tr class="grp"><th></th><th colspan="3">A2AR</th><th colspan="3">DRD3</th><th colspan="3">EGFR</th></tr>
-          <tr><th>Method</th>
-            <th>AUC@10&darr;</th><th>AUC@100&darr;</th><th>Iso&darr;</th>
-            <th>AUC@10&darr;</th><th>AUC@100&darr;</th><th>Iso&darr;</th>
-            <th>AUC@10&darr;</th><th>AUC@100&darr;</th><th>Iso&darr;</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>GraphGA</td><td>&minus;9.473</td><td>&minus;8.237</td><td class="u">0.765</td>
-            <td>&minus;8.644</td><td>&minus;7.515</td><td>0.828</td>
-            <td>&minus;9.069</td><td>&minus;7.794</td><td class="u">0.799</td></tr>
-          <tr><td>MOLLEO</td><td class="u">&minus;9.952</td><td class="u">&minus;8.296</td><td>0.779</td>
-            <td class="u">&minus;9.055</td><td class="u">&minus;7.663</td><td class="u">0.807</td>
-            <td class="u">&minus;9.209</td><td class="u">&minus;7.826</td><td>0.823</td></tr>
-          <tr class="ours"><td>MolWorld</td>
-            <td class="b">&minus;10.351</td><td class="b">&minus;8.908</td><td class="b">0.121</td>
-            <td class="b">&minus;9.687</td><td class="b">&minus;8.646</td><td class="b">0.119</td>
-            <td class="b">&minus;9.502</td><td class="b">&minus;8.330</td><td class="b">0.159</td></tr>
-        </tbody>
-      </table>
-    </div>
+      <div class="answer"><b>Answer: yes.</b> On A2AR, DRD3 and EGFR, MolWorld produces a larger
+        share of strong binders at both docking cutoffs, nearly all of its molecules stay connected,
+        and its average MMP degree is 23.8 to 54.3, against at most 1.8 for GraphGA and MOLLEO. It
+        also has the best AUC@10 and AUC@100 on all three targets.</div>
       <figure style="margin-top:2.6em">
         <img src="static/images/docking_updated_Molworld.png" alt="Strong docking ratio, non-isolated ratio and average MMP degree for GraphGA, MOLLEO and MolWorld on three targets.">
-        <figcaption>At two docking cutoffs, MolWorld produces more strong binders,
-          almost no isolated molecules, and an average MMP degree of 23.8 to 54.3, against at
-          most 1.8 for the baselines.</figcaption>
+        <figcaption>Strong-docking ratio, non-isolated ratio and average MMP degree for each
+          method, at docking cutoffs of &minus;8 (top) and &minus;6 (bottom).</figcaption>
       </figure>
     </div>
 
     <div class="rq">
       <p class="q">Q3 &nbsp;·&nbsp; Ablation</p>
-      <h3>Is the world model what makes the difference?</h3>
-      <p class="why"><b>Why we ask.</b> Gains could come from the generator or from the
-        graph itself rather than from predicting expansions. We replace one component at a
-        time, using both a heuristic-guided and a randomly sampled context pool.</p>
-      <div class="answer"><b>Answer: yes.</b> Every variant scores lower than the full
-        model. With the heuristic-guided pool, MolWorld reaches 62.11 / 55.16 (AUC@10 /
-        AUC@100) against at most 58.89 / 52.25 for the alternatives; with the random pool,
-        52.80 / 43.10 against at most 48.97 / 39.11.</div>
+      <h3>Does each component contribute?</h3>
+      <p class="why"><b>What we test.</b> We swap out one part at a time: the context-selection
+        strategy (random, mean-property, a direct context ranker), the evolving graph (a fixed
+        search graph), the generator (STONED), and the model input (anchor-only), under both a
+        heuristic-guided and a randomly sampled context pool.</p>
+      <div class="answer"><b>Answer: yes.</b> The full model scores highest in both settings:
+        62.11 / 55.16 mean AUC@10 / AUC@100 with the heuristic-guided pool, and 52.80 / 43.10
+        with the random pool. Every variant falls below it.</div>
       <figure style="margin-top:22px">
         <img src="static/images/exp-property-ablation.png" alt="Mean AUC@10 and AUC@100 for MolWorld and its ablated variants under two context pools.">
         <figcaption>Mean AUC (%) over the property tasks for context-selection

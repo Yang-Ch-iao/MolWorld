@@ -121,10 +121,10 @@ footer{padding:44px 0 64px; border-top:1px solid var(--rule);
 .fig-md{max-width:880px; margin-left:auto; margin-right:auto}
 
 /* ---- section backgrounds ---- */
-#abstract{background:var(--warm); border-top:0}
-#method{background:var(--cool); border-top:0}
+#abstract{background:#fff; border-top:1px solid var(--rule)}
+#method{background:#f6f7f9; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
 #results{border-top:0}
-#bibtex{background:var(--warm); border-top:0}
+#bibtex{background:#f6f7f9; border-top:1px solid var(--rule)}
 #abstract p{margin:0 0 .8em}
 figcaption{margin-top:12px}
 .rq figure img{background:#fff}
@@ -167,3 +167,13 @@ p,li,figcaption,.answer{text-wrap:pretty}
 .setup div span{display:block}
 @media(max-width:860px){.intro,.split,.panel.split{grid-template-columns:1fr}.mod .stack ul.cols{grid-template-columns:1fr}}
 .mod .stack img{max-width:760px; margin:0 auto}
+
+/* ---- method v4 ---- */
+.mlead{margin:.6em 0 0}
+.mfig{background:#fff; border:1px solid var(--rule); border-radius:12px; padding:22px 24px 18px; margin-top:26px}
+.msteps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px; margin-top:30px}
+.msteps h3{margin:0 0 .5em; font-size:1rem; display:flex; gap:10px; align-items:baseline}
+.msteps h3 span{flex:none; width:24px; height:24px; border-radius:50%; background:var(--ink); color:#fff;
+  font:650 12.5px/24px "Inter",sans-serif; text-align:center; transform:translateY(-2px)}
+.msteps p{margin:0; font-size:.97rem}
+@media(max-width:860px){.msteps{grid-template-columns:1fr; gap:20px}}
