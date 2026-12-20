@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MolWorld: Molecule World Models for Actionable Molecular Optimization</title>
+<meta name="description" content="MolWorld formulates molecular optimization as iterative expansion of a molecule-transfer graph, using a latent molecule world model to choose which local context to generate from.">
+<meta property="og:title" content="MolWorld: Molecule World Models for Actionable Molecular Optimization">
+<meta property="og:description" content="Every generated molecule stays reachable from a known compound through verified matched-molecular-pair edits.">
+<meta property="og:image" content="static/images/molworld_demo.gif">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1><span class="nm">MolWorld</span>: Molecule World Models<br>for Actionable Molecular Optimization</h1>
+    <p class="sub">A generated molecule is only useful if a chemist can get to it. MolWorld
+      optimizes molecules by growing a graph of verified local edits, so every candidate
+      keeps an explicit path back to a known compound.</p>
+
+    <p class="authors">
+      <a href="https://yang-ch-iao.github.io/">Yang Qiao</a><sup>1</sup>,
+      Bo Pan<sup>1</sup>,
+      Hao-Wei Pang<sup>2</sup>,
+      Peter Zhiping Zhang<sup>2</sup>,
+      Liying Zhang<sup>2</sup>,
+      Liang Zhao<sup>1</sup>
+    </p>
+    <p class="affil"><sup>1</sup>Emory University &nbsp;·&nbsp; <sup>2</sup>Merck &amp; Co., Inc.</p>
+
+    <!-- TODO replace # with the arXiv / OpenReview links once they are live -->
+    <div class="btns">
+      <a class="btn" href="#">Paper</a>
+      <a class="btn ghost" href="#">arXiv</a>
+      <a class="btn ghost soon" href="#">Code &nbsp;·&nbsp; soon</a>
+      <a class="btn ghost" href="#bibtex">BibTeX</a>
+    </div>
+  </div>
+</header>
+
+<section id="demo">
+  <div class="wrap">
+    <figure class="demo">
+      <img src="static/images/molworld_demo.gif"
+           alt="A molecule from ZINC250 is improved through five matched-molecular-pair edits, raising its DRD2 score from 0.52 to 1.00.">
+    </figure>
+    <figcaption class="narrow" style="text-align:center;margin-top:18px">
+      <b>One real search path, taken from a MolWorld run on ZINC250.</b>
+      Starting from a known ZINC250 compound scoring 0.52 on DRD2, five successive
+      matched-molecular-pair edits reach a molecule scoring 1.00. Every intermediate
+      is a real molecule with a verified MMP edge to the one before it, so the whole
+      path is a sequence a medicinal chemist could actually walk.
+    </figcaption>
+  </div>
+</section>
+
+<section id="abstract">
+  <div class="wrap narrow">
+    <p class="eyebrow">Abstract</p>
+    <p>Molecular optimization in drug discovery aims to discover molecules with improved
+      target properties, but practical lead optimization often requires more than high
+      predicted scores. A useful candidate should also be <b>actionable</b>: it should be
+      reachable from known molecules through a sequence of local structural modifications,
+      providing explicit structural references for interpreting property changes within an
+      evolving chemical series. Existing de novo and single-molecule optimization methods
+      do not explicitly model such reachability, especially when both the target molecules
+      and the intermediate molecules connecting them to known compounds are unknown.</p>
+    <p>In this work, we formulate actionable molecular optimization as iterative expansion
+      of a <b>molecule-transfer graph</b>, where nodes are molecules and edges encode matched
+      molecular pair (MMP) relations representing localized structural differences. We propose
+      <b>MolWorld</b>, a molecule world model-guided framework that uses connected local
+      subgraphs as anchor contexts for graph expansion. Given the current graph and a candidate
+      context, a latent molecule world model predicts the resulting local structural expansion.
+      Its dynamics are shared across property objectives, while a property-specific scorer
+      evaluates predicted expansions to guide context selection. A context-conditioned generator
+      then uses the molecular structures and MMP relations within selected contexts to propose
+      candidates. Candidates are evaluated, and those connected through verified MMP relations
+      are incorporated into the graph, preserving reachability from the initial set.</p>
+    <p>Experiments on property optimization and docking-based tasks show that MolWorld
+      discovers higher-scoring molecules while maintaining stronger structural connectivity,
+      supporting actionable and sequential molecular design.</p>
+  </div>
+</section>
+
+<section id="results-highlights">
+  <div class="wrap">
+    <p class="eyebrow">Key results</p>
+    <div class="stats">
+      <div class="stat">
+        <span class="n">8 / 8</span>
+        <span class="l">dataset–property combinations where MolWorld leaves the
+          <b>fewest disconnected molecules</b> of any method compared</span>
+      </div>
+      <div class="stat">
+        <span class="n">15&times;</span>
+        <span class="l">lower isolated-node ratio than the best baseline on
+          ZINC250 DRD2 — 0.0202 against 0.3163</span>
+      </div>
+      <div class="stat">
+        <span class="n">3 / 3</span>
+        <span class="l">docking targets where MolWorld attains the best
+          AUC@10 and AUC@100 under a 1,000-call budget</span>
+      </div>
+      <div class="stat">
+        <span class="n">1</span>
+        <span class="l">shared dynamics model — only the lightweight property
+          scorer is retrained per objective</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <p class="eyebrow">Method</p>
+    <h2>Predict the expansion, then generate</h2>
+    <figure style="margin-top:26px">
+      <img src="static/images/molworld-framework-v6.png" alt="The MolWorld framework.">
+      <figcaption class="narrow">For each candidate context, the property-independent dynamics
+        model predicts a latent graph-expansion representation. A property-specific scorer
+        combines this prediction with the current graph representation to rank contexts and
+        select the top <i>B</i>. The generator conditions on the selected contexts to propose new
+        molecules. After validity checks, deduplication and property evaluation, candidates
+        connected to the current graph through verified MMP relations are incorporated for
+        the next iteration.</figcaption>
+    </figure>
+
+    <div class="narrow">
+      <ol class="steps">
+        <li><b>The state is a graph, not a molecule.</b> Nodes are molecules; edges are MMP
+          relations — localized structural differences that preserve a shared chemical context.
+          Optimization expands this graph instead of editing one molecule in isolation.</li>
+        <li><b>An action is a five-molecule anchor context.</b> Conditioning generation on the
+          whole graph is impractical once it holds hundreds of thousands of nodes, so each
+          action is a connected local subgraph of five molecules, proposed by
+          connected-subgraph beam search with repeated-use penalties.</li>
+        <li><b>The world model predicts what each action would add.</b> A frozen graph encoder
+          (pretrained by masked latent prediction) embeds the current graph; a four-layer,
+          eight-head Transformer predicts the latent expansion that generating from a given
+          context would produce. These dynamics are property-independent and shared across
+          every objective.</li>
+        <li><b>A small scorer ranks contexts for the target property.</b> Only this head is
+          trained per objective, combining the current-graph representation with the predicted
+          expansion. The top-scoring contexts are passed to the generator.</li>
+        <li><b>Generation is local graph completion.</b> A T5 encoder-decoder with a two-layer
+          GNN fusion module reads the structures and MMP relations inside a context and proposes
+          molecules that complete the local transformation pattern.</li>
+        <li><b>Only verified edits enter the graph.</b> Candidates are canonicalized,
+          deduplicated and scored by the oracle. A candidate is accepted only if RDKit MMP
+          matching finds an edge to a molecule already in the graph — so acceptance, not a
+          learned link predictor, is what preserves reachability.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <p class="eyebrow">Results</p>
+    <h2>Property optimization</h2>
+    <p class="narrow" style="margin-top:.5em">Following the PMO benchmark: 10,000 oracle calls on
+      ZINC250, 1,000 on PMV21, three random seeds. <b>Iso</b> is the fraction of generated
+      molecules that never connect to the initial graph — lower is better.</p>
+
+    <div class="scroll">
+      <table>
+        <caption>Bold marks the best result in each column, underline the second best.</caption>
+        <thead>
+          <tr class="grp"><th></th><th></th>
+            <th colspan="3">GSK3&beta;</th><th colspan="3">QED</th>
+            <th colspan="3">JNK3</th><th colspan="3">DRD2</th></tr>
+          <tr><th></th><th>Method</th>
+            <th>AUC<sub>10</sub>&uarr;</th><th>AUC<sub>100</sub>&uarr;</th><th>Iso&darr;</th>
+            <th>AUC<sub>10</sub>&uarr;</th><th>AUC<sub>100</sub>&uarr;</th><th>Iso&darr;</th>
+            <th>AUC<sub>10</sub>&uarr;</th><th>AUC<sub>100</sub>&uarr;</th><th>Iso&darr;</th>
+            <th>AUC<sub>10</sub>&uarr;</th><th>AUC<sub>100</sub>&uarr;</th><th>Iso&darr;</th></tr>
+        </thead>
+        <tbody>
+          <tr><th rowspan="10" class="ds">ZINC250</th><td>GraphGA</td>
+            <td>0.3963</td><td>0.2589</td><td>0.8792</td><td>0.9304</td><td>0.8844</td><td>0.8092</td>
+            <td>0.5056</td><td>0.4081</td><td>0.8233</td><td>0.6163</td><td>0.3150</td><td>0.8772</td></tr>
+          <tr><td>REINVENT</td>
+            <td>0.6564</td><td>0.5338</td><td>0.6689</td><td>0.9392</td><td>0.9062</td><td>0.6274</td>
+            <td>0.7574</td><td>0.7097</td><td>0.3953</td><td>0.8903</td><td>0.8381</td><td>0.5380</td></tr>
+          <tr><td>Aug-Mem</td>
+            <td>0.6175</td><td>0.4400</td><td>0.9091</td><td>0.9366</td><td>0.8931</td><td>0.7300</td>
+            <td>0.7201</td><td>0.6445</td><td>0.7495</td><td>0.8552</td><td>0.7426</td><td>0.7895</td></tr>
+          <tr><td>GP-BO</td>
+            <td>0.8195</td><td>0.7198</td><td>0.6106</td><td>0.9231</td><td>0.8745</td><td>0.9330</td>
+            <td>0.3509</td><td>0.3050</td><td>0.3230</td><td>0.9083</td><td>0.8336</td><td class="u">0.3163</td></tr>
+          <tr><td>MOLLEO</td>
+            <td>0.8904</td><td class="u">0.8090</td><td>0.4642</td><td>0.9299</td><td>0.8751</td><td>0.7956</td>
+            <td class="u">0.7759</td><td class="u">0.7106</td><td>0.6214</td><td>0.7474</td><td>0.3679</td><td>0.8543</td></tr>
+          <tr><td>NFBO</td>
+            <td>0.8316</td><td>0.6026</td><td>0.9623</td><td>0.9384</td><td>0.8856</td><td>0.7273</td>
+            <td>0.6459</td><td>0.5559</td><td>0.6462</td><td>0.9179</td><td>0.7823</td><td>0.7489</td></tr>
+          <tr><td>GenMol</td>
+            <td>0.3360</td><td>0.1083</td><td>0.9901</td><td>0.9103</td><td>0.8266</td><td>0.8720</td>
+            <td>0.0003</td><td>0.0000</td><td>1.0000</td><td class="u">0.9860</td><td class="u">0.9522</td><td>0.4267</td></tr>
+          <tr><td>RetMol</td>
+            <td>0.5112</td><td>0.4687</td><td class="u">0.4019</td><td class="u">0.9457</td><td class="u">0.9396</td><td class="u">0.3427</td>
+            <td>0.5422</td><td>0.4656</td><td class="u">0.1996</td><td>0.9484</td><td>0.8536</td><td>0.4884</td></tr>
+          <tr><td>InVirtuoGen</td>
+            <td class="u">0.9012</td><td>0.7397</td><td>0.7102</td><td>0.9288</td><td>0.8646</td><td>0.8655</td>
+            <td>0.6833</td><td>0.5412</td><td>0.7918</td><td>0.6805</td><td>0.1792</td><td>0.7820</td></tr>
+          <!-- UNRESOLVED: the two GSK3B AUC cells below are the author-provided corrections
+               (paper tex line 1701). The archived recompute gives 0.7777 / 0.6894.
+               Do not publish this page until that is settled. -->
+          <tr class="ours"><td>MolWorld</td>
+            <td class="b">0.9576</td><td class="b">0.9044</td><td class="b">0.0460</td>
+            <td class="b">0.9481</td><td class="b">0.9470</td><td class="b">0.0438</td>
+            <td class="b">0.8225</td><td class="b">0.7770</td><td class="b">0.1105</td>
+            <td class="b">0.9943</td><td class="b">0.9819</td><td class="b">0.0202</td></tr>
+
+          <tr><th rowspan="10" class="ds">PMV21</th><td>GraphGA</td>
+            <td>0.2751</td><td>0.1856</td><td class="u">0.6057</td><td>0.7286</td><td>0.5408</td><td>0.8007</td>
+            <td>0.1490</td><td>0.0982</td><td>0.5527</td><td>0.7722</td><td>0.4403</td><td>0.6247</td></tr>
+          <tr><td>REINVENT</td>
+            <td>&ndash;</td><td>&ndash;</td><td>1.0000</td><td>&ndash;</td><td>&ndash;</td><td>1.0000</td>
+            <td>&ndash;</td><td>&ndash;</td><td>1.0000</td><td>&ndash;</td><td>&ndash;</td><td>1.0000</td></tr>
+          <tr><td>Aug-Mem</td>
+            <td>&ndash;</td><td>&ndash;</td><td>1.0000</td><td>&ndash;</td><td>&ndash;</td><td>1.0000</td>
+            <td>&ndash;</td><td>&ndash;</td><td>1.0000</td><td>&ndash;</td><td>&ndash;</td><td>1.0000</td></tr>
+          <tr><td>GP-BO</td>
+            <td>0.2426</td><td>0.1512</td><td>0.6597</td><td>0.6908</td><td>0.5429</td><td class="u">0.6237</td>
+            <td>0.1364</td><td>0.0858</td><td>0.6420</td><td>0.7674</td><td>0.4145</td><td class="u">0.5930</td></tr>
+          <tr><td>MOLLEO</td>
+            <td>0.3008</td><td class="u">0.1936</td><td>0.6603</td><td>0.7880</td><td class="u">0.5649</td><td>0.7903</td>
+            <td>0.1744</td><td class="u">0.1114</td><td class="u">0.5347</td><td>0.8019</td><td>0.4521</td><td>0.7047</td></tr>
+          <tr><td>NFBO</td>
+            <td>0.2733</td><td>0.1082</td><td>0.8463</td><td>0.6115</td><td>0.3218</td><td>0.8445</td>
+            <td>0.1662</td><td>0.0951</td><td>0.6734</td><td>0.6783</td><td>0.3092</td><td>0.7897</td></tr>
+          <tr><td>GenMol</td>
+            <td class="u">0.3138</td><td>0.0538</td><td>0.9810</td><td class="u">0.8010</td><td>0.3158</td><td>0.9477</td>
+            <td class="u">0.2315</td><td>0.0427</td><td>0.9717</td><td class="u">0.8659</td><td>0.3765</td><td>0.9123</td></tr>
+          <tr><td>RetMol</td>
+            <td>0.2037</td><td>0.0866</td><td>0.8917</td><td>0.6290</td><td>0.4175</td><td>0.9000</td>
+            <td>0.1122</td><td>0.0529</td><td>0.8930</td><td>0.7774</td><td class="u">0.5135</td><td>0.6157</td></tr>
+          <tr><td>InVirtuoGen</td>
+            <td>0.2287</td><td>0.1284</td><td>0.9000</td><td>0.6113</td><td>0.4287</td><td>0.8973</td>
+            <td>0.1321</td><td>0.0741</td><td>0.9000</td><td>0.4878</td><td>0.2112</td><td>0.7478</td></tr>
+          <tr class="ours"><td>MolWorld</td>
+            <td class="b">0.4225</td><td class="b">0.3490</td><td class="b">0.0493</td>
+            <td class="b">0.8892</td><td class="b">0.8194</td><td class="b">0.0744</td>
+            <td class="b">0.2710</td><td class="b">0.2175</td><td class="b">0.0437</td>
+            <td class="b">0.9018</td><td class="b">0.8205</td><td class="b">0.0990</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">REINVENT and Augmented Memory generate de novo and do not enforce connectivity
+      to the initial graph. None of their PMV21 molecules satisfy the MMP criterion, so their AUC
+      entries there are undefined.</p>
+
+    <h3 style="margin-top:3em">Docking-based optimization</h3>
+    <p class="narrow">Three TDC docking targets under the AutoDock Vina backend, 1,000 oracle
+      calls. Lower is better throughout.</p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr class="grp"><th></th><th colspan="3">A2AR</th><th colspan="3">DRD3</th><th colspan="3">EGFR</th></tr>
+          <tr><th>Method</th>
+            <th>AUC@10&darr;</th><th>AUC@100&darr;</th><th>Iso&darr;</th>
+            <th>AUC@10&darr;</th><th>AUC@100&darr;</th><th>Iso&darr;</th>
+            <th>AUC@10&darr;</th><th>AUC@100&darr;</th><th>Iso&darr;</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>GraphGA</td><td>&minus;9.473</td><td>&minus;8.237</td><td class="u">0.765</td>
+            <td>&minus;8.644</td><td>&minus;7.515</td><td>0.828</td>
+            <td>&minus;9.069</td><td>&minus;7.794</td><td class="u">0.799</td></tr>
+          <tr><td>MOLLEO</td><td class="u">&minus;9.952</td><td class="u">&minus;8.296</td><td>0.779</td>
+            <td class="u">&minus;9.055</td><td class="u">&minus;7.663</td><td class="u">0.807</td>
+            <td class="u">&minus;9.209</td><td class="u">&minus;7.826</td><td>0.823</td></tr>
+          <tr class="ours"><td>MolWorld</td>
+            <td class="b">&minus;10.351</td><td class="b">&minus;8.908</td><td class="b">0.121</td>
+            <td class="b">&minus;9.687</td><td class="b">&minus;8.646</td><td class="b">0.119</td>
+            <td class="b">&minus;9.502</td><td class="b">&minus;8.330</td><td class="b">0.159</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- Docking is single-seed (seed 7); say so here once the paper text is corrected. -->
+    <p class="note">Docking runs use a single seed because of the cost of Vina evaluation.</p>
+
+    <figure style="margin-top:3.2em">
+      <img src="static/images/docking_updated_Molworld.png" alt="Docking optimization results.">
+      <figcaption class="narrow">Docking scores of MMP-connected molecules across the three targets.</figcaption>
+    </figure>
+
+    <figure style="margin-top:3.2em">
+      <img src="static/images/exp-vis.png" alt="Qualitative example of graph expansion.">
+      <figcaption class="narrow">A qualitative view of graph expansion: generated molecules
+        attach to the existing graph through verified MMP edges, forming an analogue series
+        rather than a scatter of unrelated high scorers.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="bibtex">
+  <div class="wrap narrow">
+    <p class="eyebrow">BibTeX</p>
+    <pre>@article{qiao2026molworld,
+  title   = {MolWorld: Molecule World Models for Actionable Molecular Optimization},
+  author  = {Qiao, Yang and Pan, Bo and Pang, Hao-Wei and Zhang, Peter Zhiping
+             and Zhang, Liying and Zhao, Liang},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+    <p class="note">Update the entry once the arXiv identifier is assigned.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Emory University &nbsp;·&nbsp; Merck &amp; Co., Inc.</p>
+    <p>Page content released under
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>
