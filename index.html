@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=20261220b">
+<link rel="stylesheet" href="static/css/style.css?v=20261220c">
 </head>
 <body>
 
@@ -110,21 +110,21 @@
 
     <div class="msteps">
       <div>
-        <h3><span>1</span>World model-guided context selection</h3>
+        <h3><span>1</span> World model-guided context selection</h3>
         <p>Candidate contexts, small connected subgraphs, are sampled from the current graph.
           The <b>molecule world model</b> predicts in latent space what expanding each one would
           add. These dynamics are shared across all properties; a small <b>property scorer</b>,
           the only part trained per target, ranks the predictions and keeps the top contexts.</p>
       </div>
       <div>
-        <h3><span>2</span>Context-conditioned generator</h3>
+        <h3><span>2</span> Context-conditioned generator</h3>
         <p>A T5 encoder–decoder with a GNN fusion module reads the molecules and MMP relations
           inside each selected context, and proposes new molecules that continue the local edit
           pattern, so candidates are close neighbours of the context rather than unrelated
           structures.</p>
       </div>
       <div>
-        <h3><span>3</span>Verified graph update</h3>
+        <h3><span>3</span> Verified graph update</h3>
         <p>Candidates are checked for validity, deduplicated and scored by the oracle. A candidate
           joins the graph only if an MMP edge to an existing molecule is verified, so every
           molecule stays reachable from the initial set. The updated graph starts the next
