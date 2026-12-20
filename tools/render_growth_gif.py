@@ -396,11 +396,14 @@ def main():
         if k % 60 == 0:
             print(f"  rendered {k}/{len(figs)}")
 
-    # One palette for every frame. Per-frame palettes make the GIF encoder
-    # merge frames, which silently drops most of the animation.
-    sample = Image.new("RGB", (W, len(rgb) * 2))
-    for i, im in enumerate(rgb):
-        sample.paste(im.resize((W, 2)), (0, i * 2))
+    # One palette for every frame: per-frame palettes make the GIF encoder
+    # merge frames and lose the animation. Build it from full-resolution
+    # samples — downscaling first averages away the small coloured nodes and
+    # leaves a palette of nothing but background blues.
+    take = [rgb[i] for i in range(0, len(rgb), max(1, len(rgb) // 16))]
+    sample = Image.new("RGB", (W, H * len(take)))
+    for i, im in enumerate(take):
+        sample.paste(im, (0, i * H))
     master = sample.quantize(colors=args.colors, method=Image.MEDIANCUT)
     imgs = [im.quantize(palette=master, dither=Image.NONE) for im in rgb]
 
