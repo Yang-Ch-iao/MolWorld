@@ -39,6 +39,4 @@ Requires `rdkit`, `pandas`, `matplotlib` and `pillow`.
 
 ## Before publishing
 
-- [ ] Replace the `#` placeholders in the Paper / arXiv buttons.
 - [ ] Confirm with the Merck co-authors that the page is cleared for release.
-- [ ] Update the BibTeX entry with the arXiv identifier.

@@ -35,10 +35,9 @@
     </p>
     <p class="affil"><sup>1</sup>Emory University &nbsp;·&nbsp; <sup>2</sup>Merck &amp; Co., Inc.</p>
 
-    <!-- TODO replace # with the arXiv / OpenReview links once they are live -->
     <div class="btns">
-      <a class="btn" href="#">Paper</a>
-      <a class="btn ghost" href="#">arXiv</a>
+      <a class="btn" href="https://arxiv.org/pdf/2605.08954">Paper</a>
+      <a class="btn ghost" href="https://arxiv.org/abs/2605.08954">arXiv</a>
       <a class="btn ghost soon" href="#">Code &nbsp;·&nbsp; soon</a>
       <a class="btn ghost" href="#bibtex">BibTeX</a>
     </div>
@@ -58,6 +57,23 @@
       edge to a molecule already in the graph. Colour runs from grey at a low DRD2
       score to red at a high one.
     </figcaption>
+  </div>
+</section>
+
+<section id="idea">
+  <div class="wrap">
+    <p class="eyebrow">The idea</p>
+    <h2>Optimize the graph, not the molecule</h2>
+    <figure style="margin-top:26px;max-width:860px;margin-left:auto;margin-right:auto">
+      <img src="static/images/exp-intro-4.png"
+           alt="A molecule-transfer graph expanding through a property gradient, with an inset showing a matched molecular pair.">
+      <figcaption class="narrow">Optimization starts from a set of known molecules
+        (blue) and expands outward along a property gradient. Each new molecule
+        (white, then green as the search goes on) differs from a neighbour by one
+        matched molecular pair: a shared structural context with a single local
+        modification. Reaching a high-property region therefore produces not just
+        an endpoint but the series of edits that leads to it.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -308,13 +324,12 @@
   <div class="wrap narrow">
     <p class="eyebrow">BibTeX</p>
     <pre>@article{qiao2026molworld,
-  title   = {MolWorld: Molecule World Models for Actionable Molecular Optimization},
-  author  = {Qiao, Yang and Pan, Bo and Pang, Hao-Wei and Zhang, Peter Zhiping
-             and Zhang, Liying and Zhao, Liang},
-  journal = {arXiv preprint},
-  year    = {2026}
+  title         = {MolWorld: Molecule World Models for Actionable Molecular Optimization},
+  author        = {Qiao, Yang and Pan, Bo and Pang, Hao-Wei and Zhang, Peter Zhiping
+                   and Zhang, Liying and Zhao, Liang},
+  journal       = {arXiv preprint arXiv:2605.08954},
+  year          = {2026}
 }</pre>
-    <p class="note">Update the entry once the arXiv identifier is assigned.</p>
   </div>
 </section>
 
