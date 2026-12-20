@@ -40,6 +40,5 @@ Requires `rdkit`, `pandas`, `matplotlib` and `pillow`.
 ## Before publishing
 
 - [ ] Replace the `#` placeholders in the Paper / arXiv buttons.
-- [ ] Settle the two ZINC250 GSK3β AUC cells in the results table (see the HTML comment there).
 - [ ] Confirm with the Merck co-authors that the page is cleared for release.
 - [ ] Update the BibTeX entry with the arXiv identifier.

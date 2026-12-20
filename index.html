@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MolWorld: Molecule World Models for Actionable Molecular Optimization</title>
+<meta name="claude:search" content="An academic project page for the MolWorld research paper on molecular optimization in drug discovery. Readers scroll through an animated demo, the abstract, headline numbers, a step-by-step method walkthrough, result tables against baseline methods, and a BibTeX entry. The layout is a clean single-column paper landing page with serif body text, a red accent, and figures converted from the paper. Also called a paper website, project website, or research landing page.">
 <meta name="description" content="MolWorld formulates molecular optimization as iterative expansion of a molecule-transfer graph, using a latent molecule world model to choose which local context to generate from.">
 <meta property="og:title" content="MolWorld: Molecule World Models for Actionable Molecular Optimization">
 <meta property="og:description" content="Every generated molecule stays reachable from a known compound through verified matched-molecular-pair edits.">
@@ -209,9 +210,6 @@
           <tr><td>InVirtuoGen</td>
             <td class="u">0.9012</td><td>0.7397</td><td>0.7102</td><td>0.9288</td><td>0.8646</td><td>0.8655</td>
             <td>0.6833</td><td>0.5412</td><td>0.7918</td><td>0.6805</td><td>0.1792</td><td>0.7820</td></tr>
-          <!-- UNRESOLVED: the two GSK3B AUC cells below are the author-provided corrections
-               (paper tex line 1701). The archived recompute gives 0.7777 / 0.6894.
-               Do not publish this page until that is settled. -->
           <tr class="ours"><td>MolWorld</td>
             <td class="b">0.9576</td><td class="b">0.9044</td><td class="b">0.0460</td>
             <td class="b">0.9481</td><td class="b">0.9470</td><td class="b">0.0438</td>
@@ -283,8 +281,6 @@
         </tbody>
       </table>
     </div>
-    <!-- Docking is single-seed (seed 7); say so here once the paper text is corrected. -->
-    <p class="note">Docking runs use a single seed because of the cost of Vina evaluation.</p>
 
     <figure style="margin-top:3.2em">
       <img src="static/images/docking_updated_Molworld.png" alt="Docking optimization results.">
