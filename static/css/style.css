@@ -1,7 +1,7 @@
 :root{
   --ink:#14181f; --body:#39414f; --muted:#6b7482; --rule:#e3e7ec;
   --bg:#ffffff; --panel:#f7f8fa; --accent:#d7263d; --good:#1b998b;
-  --max:1120px;
+  --max:1016px; --warm:#f7f4ee; --cool:#f1f5fb;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -55,9 +55,9 @@ figcaption b{color:var(--ink); font-weight:600}
 
 /* ---- tables ---- */
 .scroll{overflow-x:auto; margin:22px 0 0}
-table{border-collapse:collapse; width:100%; font:14px/1.45 "Inter",sans-serif}
+table{border-collapse:collapse; width:100%; font:13.5px/1.45 "Inter",sans-serif}
 caption{text-align:left; font-size:.9rem; color:var(--muted); padding-bottom:11px}
-th,td{padding:7px 9px; text-align:center; white-space:nowrap}
+th,td{padding:7px 6px; text-align:center; white-space:nowrap}
 thead th{font-weight:600; color:var(--ink); border-bottom:1.5px solid var(--ink); font-size:13px}
 thead tr.grp th{border-bottom:1px solid var(--rule); font-size:12px;
   letter-spacing:.03em; text-transform:uppercase; color:var(--muted)}
@@ -95,29 +95,19 @@ footer{padding:44px 0 64px; border-top:1px solid var(--rule);
   padding:7px 14px; margin-bottom:22px}
 
 /* ---- method layers ---- */
-.lede{font-size:1.06rem; color:var(--ink)}
 .setup{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:22px 0 8px}
 .setup div{background:var(--panel); border:1px solid var(--rule); border-radius:9px; padding:16px 18px}
 .setup b{display:block; font:650 .78rem/1.3 "Inter",sans-serif; letter-spacing:.08em;
   text-transform:uppercase; color:var(--muted); margin-bottom:6px}
 .setup span{font-size:.95rem; line-height:1.55}
-.module{display:grid; grid-template-columns:44px 1fr; gap:0 16px; margin-top:30px}
-.module .k{width:34px; height:34px; border-radius:50%; background:var(--ink); color:#fff;
-  font:650 14px/34px "Inter",sans-serif; text-align:center}
-.module h3{margin:4px 0 .4em}
-.module p{margin:0 0 .6em}
-.module ul{margin:.3em 0 0; padding-left:1.15em}
-.module li{margin-bottom:.35em}
-.module li b{color:var(--ink); font-weight:600}
 
 /* ---- research questions ---- */
 .rq{margin-top:64px}
 .rq:first-of-type{margin-top:34px}
-.rq .q,.rq h3{max-width:760px; margin-left:auto; margin-right:auto}
 .rq .q{font:650 .8rem/1 "Inter",sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
 .rq h3{font-size:1.32rem; margin-top:.45em; margin-bottom:.5em}
 .answer{border-left:3px solid var(--accent); background:#fdf5f6; padding:12px 16px;
-  border-radius:0 8px 8px 0; margin:14px auto 4px; color:var(--ink)}
+  border-radius:0 8px 8px 0; margin:14px 0 4px; color:var(--ink)}
 .answer b{font-family:"Inter",sans-serif; font-weight:650}
 .why{color:var(--body)}
 
@@ -129,3 +119,32 @@ footer{padding:44px 0 64px; border-top:1px solid var(--rule);
 }
 
 .fig-md{max-width:880px; margin-left:auto; margin-right:auto}
+
+/* ---- section backgrounds ---- */
+#abstract{background:var(--warm); border-top:0}
+#method{background:var(--cool); border-top:0}
+#results{border-top:0}
+#bibtex{background:var(--warm); border-top:0}
+#abstract p{margin:0 0 .8em}
+figcaption{margin-top:12px}
+.rq figure img{background:#fff}
+
+/* ---- method panels ---- */
+.panel{background:#fff; border:1px solid #dde4ef; border-radius:14px; padding:24px 28px; margin-top:22px}
+.panel p{margin:0}
+.panel img{display:block; width:100%; height:auto}
+.panel .cap{font-size:.9rem; color:var(--muted); margin-top:12px}
+.ph{margin:0 0 .6em; font-size:1.08rem}
+.setup{margin:18px 0 0}
+.modules{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:22px}
+.mod{background:#fff; border:1px solid #dde4ef; border-radius:14px; overflow:hidden; font-size:.95rem; line-height:1.6}
+.mh{display:flex; align-items:center; gap:10px; padding:14px 18px; color:#fff;
+  font:650 1rem/1.3 "Inter",sans-serif}
+.mh .k{flex:none; width:26px; height:26px; border-radius:50%; background:rgba(255,255,255,.22);
+  font:700 13px/26px "Inter",sans-serif; text-align:center}
+.m1 .mh{background:#2f5fb3}.m2 .mh{background:#b7791f}.m3 .mh{background:#2f7d4f}
+.mod .goal{margin:14px 18px 4px; font-weight:600; color:var(--ink)}
+.mod ul{margin:0; padding:0 18px 18px 36px}
+.mod li{margin-top:.5em}
+.mod li b{color:var(--ink); font-weight:600}
+@media(max-width:860px){.modules{grid-template-columns:1fr}.panel{padding:18px}}

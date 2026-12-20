@@ -39,7 +39,6 @@
     <div class="btns">
       <a class="btn" href="https://arxiv.org/pdf/2605.08954">Paper</a>
       <a class="btn ghost" href="https://arxiv.org/abs/2605.08954">arXiv</a>
-      <a class="btn ghost soon" href="#">Code &nbsp;·&nbsp; soon</a>
       <a class="btn ghost" href="#bibtex">BibTeX</a>
     </div>
   </div>
@@ -50,7 +49,7 @@
     <figure style="max-width:900px;margin:0 auto">
       <img src="static/images/molworld-intro.svg"
            alt="A molecule-transfer graph expanding outward from original molecules toward higher property, with an inset showing a matched molecular pair: H replaced by CH3 on a shared scaffold.">
-      <figcaption class="narrow">Optimization starts from known molecules (blue) and
+      <figcaption>Optimization starts from known molecules (blue) and
         expands outward toward higher property. Each new molecule differs from a
         neighbour by one matched molecular pair (MMP): a shared structural context with a
         single local modification. Reaching a high-property region therefore yields not just
@@ -60,7 +59,7 @@
 </section>
 
 <section id="abstract">
-  <div class="wrap narrow">
+  <div class="wrap">
     <p class="eyebrow">Abstract</p>
     <p>Molecular optimization in drug discovery aims to discover molecules with improved
       target properties, but practical lead optimization often requires more than high
@@ -92,72 +91,62 @@
     <p class="eyebrow">Method</p>
     <h2>Predict the expansion, then generate</h2>
 
-    <div class="narrow">
-      <h3>Problem: optimize a graph, not a single molecule</h3>
-      <p>Most optimizers return high-scoring molecules with no link to anything a chemist
-        has made. MolWorld instead treats optimization as growing a
-        <b>molecule-transfer graph</b> that always stays connected to the initial set.</p>
+    <div class="panel">
+      <h3 class="ph">Problem: optimize a graph, not a single molecule</h3>
+      <p>Most optimizers return high-scoring molecules with no link to anything a chemist has
+        made. MolWorld instead grows a <b>molecule-transfer graph</b> that always stays connected
+        to the initial set, and asks one question each round: <b>which part of the graph should
+        we expand?</b> Trying every option with the real oracle is far too expensive, so a learned
+        world model predicts what each expansion would add before anything is generated.</p>
       <div class="setup">
-        <div><b>State</b><span>The current graph. Nodes are molecules; edges are verified
-          MMP relations.</span></div>
-        <div><b>Action</b><span>An <i>anchor context</i>: a connected subgraph of five
-          molecules to generate from.</span></div>
-        <div><b>Transition</b><span>New molecules that connect back to the graph through
-          verified MMP edges.</span></div>
+        <div><b>State</b><span>The current graph: nodes are molecules, edges are verified MMP
+          relations.</span></div>
+        <div><b>Action</b><span>An <i>anchor context</i>: a small connected subgraph to generate
+          from.</span></div>
+        <div><b>Transition</b><span>New molecules that connect back to the graph through verified
+          MMP edges.</span></div>
       </div>
-      <p>The key question each round is <b>which context to expand</b>. Trying every context
-        with the real oracle is far too expensive, so MolWorld learns a world model that
-        predicts what each expansion would add before anything is generated.</p>
     </div>
 
-    <figure style="margin-top:34px">
+    <div class="panel">
       <img src="static/images/molworld-framework-v6.png" alt="The MolWorld framework: world model-guided context selection, a context-conditioned generator, and MMP-verified graph update.">
-      <figcaption class="narrow">One round of MolWorld: score candidate contexts with the
-        world model, generate from the top-ranked ones, then keep only the candidates that
-        pass validity, property evaluation and MMP verification.</figcaption>
-    </figure>
+      <p class="cap">One round of MolWorld. The three numbered modules below follow the figure from left to right.</p>
+    </div>
 
-    <div class="narrow">
-      <div class="module"><span class="k">1</span><div>
-        <h3>World model-guided context selection</h3>
-        <p>Choose where in the graph to grow next.</p>
+    <div class="modules">
+      <div class="mod m1">
+        <div class="mh"><span class="k">1</span>World model-guided context selection</div>
+        <p class="goal">Choose where in the graph to grow next.</p>
         <ul>
-          <li><b>Candidate contexts.</b> Conditioning on a graph with hundreds of thousands of
-            nodes is impractical, so connected-subgraph beam search with repeated-use
-            penalties proposes five-molecule contexts.</li>
-          <li><b>Molecule world model.</b> A frozen graph encoder (pretrained by masked latent
-            prediction) embeds the current graph, an anchor encoder embeds each context, and a
-            Transformer dynamics model predicts the latent graph expansion that generating from
-            that context would produce. These dynamics are <b>property-independent</b> and
-            shared across all objectives.</li>
-          <li><b>Property scorer.</b> A small target-specific head combines the graph
-            representation with each predicted expansion and keeps the top <i>B</i> contexts.
-            Only this head is retrained for a new objective.</li>
+          <li><b>Candidate contexts</b> are proposed by connected-subgraph beam search with
+            repeated-use penalties.</li>
+          <li>The <b>molecule world model</b> embeds the current graph and each context, and its
+            dynamics model predicts the latent graph expansion that context would produce.
+            These dynamics are <b>property-independent</b>.</li>
+          <li>A small <b>property scorer</b> ranks the predicted expansions and keeps the top
+            contexts. Only this head is retrained for a new objective.</li>
         </ul>
-      </div></div>
-
-      <div class="module"><span class="k">2</span><div>
-        <h3>Context-conditioned generator</h3>
-        <p>Turn a selected context into new molecules.</p>
+      </div>
+      <div class="mod m2">
+        <div class="mh"><span class="k">2</span>Context-conditioned generator</div>
+        <p class="goal">Turn a selected context into new molecules.</p>
         <ul>
-          <li>A T5 encoder–decoder with a two-layer GNN fusion module reads the SMILES and the
-            MMP relations inside the context.</li>
+          <li>A T5 encoder–decoder with a GNN fusion module reads the SMILES and MMP relations
+            inside the context.</li>
           <li>It proposes molecules that complete the local transformation pattern, so outputs
             are natural neighbours of the context rather than unrelated structures.</li>
         </ul>
-      </div></div>
-
-      <div class="module"><span class="k">3</span><div>
-        <h3>Verified graph update</h3>
-        <p>Decide which candidates may join the graph.</p>
+      </div>
+      <div class="mod m3">
+        <div class="mh"><span class="k">3</span>Verified graph update</div>
+        <p class="goal">Decide which candidates may join the graph.</p>
         <ul>
           <li>Candidates are checked for validity, deduplicated and scored by the oracle.</li>
-          <li>A candidate is added only if RDKit MMP matching finds an edge to a molecule
-            already in the graph. Reachability is therefore guaranteed by verification, not
-            predicted by a model.</li>
-          <li>The updated graph becomes the state for the next round.</li>
+          <li>A candidate is added only if RDKit finds an MMP edge to a molecule already in the
+            graph, so reachability is guaranteed by verification, not predicted.</li>
+          <li>The updated graph is the state for the next round.</li>
         </ul>
-      </div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -165,17 +154,17 @@
 <section id="results">
   <div class="wrap">
     <p class="eyebrow">Experiments</p>
-    <h2>Four questions about MolWorld</h2>
+    <h2>Four questions, one case study</h2>
 
     <div class="rq">
       <p class="q">Q1 &nbsp;·&nbsp; Score and connectivity</p>
       <h3>Can MolWorld find better molecules while keeping them reachable?</h3>
-      <p class="narrow why"><b>Why we ask.</b> A method can score well by generating molecules far from
+      <p class="why"><b>Why we ask.</b> A method can score well by generating molecules far from
         anything known, or stay close to known compounds and score poorly. Actionable
         optimization needs both at once. We follow the PMO benchmark: 10,000 oracle calls on
         ZINC250, 1,000 on PMV21, three seeds. <b>Iso</b> is the fraction of generated molecules
         that never connect to the initial graph (lower is better).</p>
-      <div class="answer narrow"><b>Answer: yes.</b> MolWorld has the best AUC<sub>10</sub>,
+      <div class="answer"><b>Answer: yes.</b> MolWorld has the best AUC<sub>10</sub>,
         AUC<sub>100</sub> and Iso in all 8 dataset–property settings. On ZINC250 DRD2 its
         isolated ratio is 0.0202, against 0.3163 for the best baseline.</div>
       <div class="scroll">
@@ -263,21 +252,16 @@
     <p class="note">REINVENT and Augmented Memory generate de novo and do not enforce connectivity
       to the initial graph. None of their PMV21 molecules satisfy the MMP criterion, so their AUC
       entries there are undefined.</p>
-      <figure class="fig-md" style="margin-top:2.6em">
-        <img src="static/images/ap-zinc-10.png" alt="Top-10 mean score against oracle evaluations for every method on GSK3B, QED, JNK3 and DRD2.">
-        <figcaption class="narrow">Top-10 mean score as the oracle budget is spent, on GSK3&beta;,
-          QED, JNK3 and DRD2.</figcaption>
-      </figure>
     </div>
 
     <div class="rq">
       <p class="q">Q2 &nbsp;·&nbsp; Structure-based objectives</p>
       <h3>Does it still work on docking, a harder and costlier objective?</h3>
-      <p class="narrow why"><b>Why we ask.</b> Docking scores are closer to how candidates are
+      <p class="why"><b>Why we ask.</b> Docking scores are closer to how candidates are
         screened in practice, and every oracle call is expensive. We use three TDC docking
         targets with the AutoDock Vina backend and only 1,000 oracle calls; lower scores are
         better throughout.</p>
-      <div class="answer narrow"><b>Answer: yes.</b> MolWorld attains the best AUC@10 and AUC@100
+      <div class="answer"><b>Answer: yes.</b> MolWorld attains the best AUC@10 and AUC@100
         on A2AR, DRD3 and EGFR, while its isolated ratio stays between 0.12 and 0.16, compared
         with 0.77 to 0.83 for GraphGA and MOLLEO.</div>
       <div class="scroll">
@@ -305,7 +289,7 @@
     </div>
       <figure style="margin-top:2.6em">
         <img src="static/images/docking_updated_Molworld.png" alt="Strong docking ratio, non-isolated ratio and average MMP degree for GraphGA, MOLLEO and MolWorld on three targets.">
-        <figcaption class="narrow">At two docking cutoffs, MolWorld produces more strong binders,
+        <figcaption>At two docking cutoffs, MolWorld produces more strong binders,
           almost no isolated molecules, and an average MMP degree of 23.8 to 54.3, against at
           most 1.8 for the baselines.</figcaption>
       </figure>
@@ -314,16 +298,16 @@
     <div class="rq">
       <p class="q">Q3 &nbsp;·&nbsp; Ablation</p>
       <h3>Is the world model what makes the difference?</h3>
-      <p class="narrow why"><b>Why we ask.</b> Gains could come from the generator or from the
+      <p class="why"><b>Why we ask.</b> Gains could come from the generator or from the
         graph itself rather than from predicting expansions. We replace one component at a
         time, using both a heuristic-guided and a randomly sampled context pool.</p>
-      <div class="answer narrow"><b>Answer: yes.</b> Every variant scores lower than the full
+      <div class="answer"><b>Answer: yes.</b> Every variant scores lower than the full
         model. With the heuristic-guided pool, MolWorld reaches 62.11 / 55.16 (AUC@10 /
         AUC@100) against at most 58.89 / 52.25 for the alternatives; with the random pool,
         52.80 / 43.10 against at most 48.97 / 39.11.</div>
       <figure style="margin-top:22px">
         <img src="static/images/exp-property-ablation.png" alt="Mean AUC@10 and AUC@100 for MolWorld and its ablated variants under two context pools.">
-        <figcaption class="narrow">Mean AUC (%) over the property tasks for context-selection
+        <figcaption>Mean AUC (%) over the property tasks for context-selection
           alternatives (random, mean-property, direct context ranker) and component swaps
           (fixed search graph, STONED generator, anchor-only).</figcaption>
       </figure>
@@ -332,15 +316,15 @@
     <div class="rq">
       <p class="q">Q4 &nbsp;·&nbsp; Search behaviour</p>
       <h3>Does the search keep moving forward, or circle the starting molecules?</h3>
-      <p class="narrow why"><b>Why we ask.</b> A graph-based search could keep reusing the
+      <p class="why"><b>Why we ask.</b> A graph-based search could keep reusing the
         same initial molecules as contexts and never leave their neighbourhood. We track which
         molecules the selected contexts are built from, iteration by iteration.</p>
-      <div class="answer narrow"><b>Answer: it moves forward.</b> The number of unique contexts
+      <div class="answer"><b>Answer: it moves forward.</b> The number of unique contexts
         grows steadily, and new contexts are increasingly built from molecules generated
         in earlier rounds rather than from the initial graph.</div>
-      <figure class="fig-md" style="margin-top:22px">
+      <figure style="margin-top:22px">
         <img src="static/images/ap-anchor.png" alt="Cumulative unique contexts over optimization iterations, split by whether they come from initial, early, middle or late generated molecules.">
-        <figcaption class="narrow">Cumulative unique contexts on QED, JNK3, DRD2 and GSK3&beta;,
+        <figcaption>Cumulative unique contexts on QED, JNK3, DRD2 and GSK3&beta;,
           coloured by the stage at which their molecules entered the graph.</figcaption>
       </figure>
     </div>
@@ -348,12 +332,12 @@
     <div class="rq">
       <p class="q">Case study</p>
       <h3>What does an actionable result look like?</h3>
-      <div class="answer narrow">Starting from a known molecule with QED 0.827, four rounds
+      <div class="answer">Starting from a known molecule with QED 0.827, four rounds
         of single local edits reach 0.936. Every intermediate is a real molecule in the
         graph, so the whole series can be inspected edit by edit.</div>
       <figure style="margin-top:22px">
         <img src="static/images/exp-vis.png" alt="An optimization path from O1 (QED 0.827) to G9 (QED 0.936) across four iterations, with each local modification circled.">
-        <figcaption class="narrow">Top: the path O1 &rarr; G1 &rarr; G4 &rarr; G7 &rarr; G9, with
+        <figcaption>Top: the path O1 &rarr; G1 &rarr; G4 &rarr; G7 &rarr; G9, with
           each modified fragment circled. Bottom: the surrounding region of the graph, where
           generated molecules link to several neighbours through verified MMP edges.</figcaption>
       </figure>
@@ -362,7 +346,7 @@
 </section>
 
 <section id="bibtex">
-  <div class="wrap narrow">
+  <div class="wrap">
     <p class="eyebrow">BibTeX</p>
     <pre>@inproceedings{qiao2027molworld,
   title     = {MolWorld: Molecule World Models for Actionable Molecular Optimization},
