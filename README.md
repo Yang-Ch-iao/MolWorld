@@ -5,7 +5,8 @@ Source for the MolWorld project page, built to be served by GitHub Pages.
 ```
 index.html              the page
 static/css/style.css    styles
-static/images/          figures (converted from the paper) + the demo GIF
+static/images/          figures (converted from the paper), molworld-intro.svg (vector intro figure),
+                        molworld_promo.gif (social-media promo, not shown on the page)
 tools/                  scripts that produced the demo GIF
 ```
 

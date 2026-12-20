@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 667 449" font-family="Source Serif 4, Georgia, Times New Roman, serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123a7a"/></marker>
+<linearGradient id="hp" x1="0" x2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".5" stop-color="#f8c27a"/><stop offset="1" stop-color="#d23b25"/></linearGradient>
+<marker id="hpt" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#d23b25"/></marker></defs>
+<style>.e{stroke:#123a7a;stroke-width:1.8;fill:none}.ob{fill:#eaf2ff;stroke:#3b74d6;stroke-width:2}.ow{fill:#fff;stroke:#3a3a3a;stroke-width:1.8}.og{fill:#e2f0d9;stroke:#2f5a1e;stroke-width:1.8}
+.bd{fill:none;stroke:#1d1d1d;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}.at{font:13px Arial,Helvetica,sans-serif;fill:#1d1d1d}.sub{font-size:9px}.ctx{fill:#bfe0e2;opacity:.85}
+.t{fill:#111;font-size:17px}.ts{fill:#111;font-size:14.5px}</style>
+<g transform="matrix(0.87 0 0 1 -50 0)">
+<path d="M 119.260 131.670 C 131.378 111.260 143.431 100.098 153.763 93.785 C 164.096 87.471 175.321 98.057 181.317 93.785 C 187.376 89.447 188.780 78.286 189.928 67.889 C 191.075 57.557 183.612 40.082 188.204 31.727 C 192.797 23.371 205.745 18.524 217.544 17.951 C 229.280 17.440 246.245 26.561 258.872 28.282 C 271.502 30.004 280.686 28.028 293.313 28.282 C 306.005 28.602 323.227 24.264 334.706 30.004 C 346.188 35.746 355.116 45.248 362.260 62.723 C 369.466 80.262 372.018 116.170 377.758 135.113 C 383.498 154.055 393.829 159.286 396.763 176.506 C 399.634 193.727 405.055 220.705 395.042 238.500 C 384.964 256.358 352.502 267.520 336.430 283.338 C 320.356 299.153 312.002 318.670 298.479 333.340 C 285.022 347.947 271.821 364.912 255.430 371.225 C 239.038 377.539 212.313 375.244 200.260 371.225 C 188.204 367.207 189.928 352.537 183.038 347.116 C 176.151 341.631 167.540 345.650 158.929 338.506 C 150.321 331.299 139.669 313.186 131.378 304.002 C 123.022 294.817 117.539 292.520 108.928 283.338 C 100.317 274.154 84.245 260.057 79.653 248.895 C 75.124 237.670 75.380 235.375 81.374 216.113 C 87.433 196.853 107.204 152.080 119.260 131.670 L 119.260 131.670 Z" fill="#feac9b" stroke="#f18e83"/>
+<path d="M 97.765 245.835 C 100.126 236.331 116.708 222.554 122.576 211.520 C 128.507 200.488 130.485 190.028 133.228 179.568 C 135.971 169.171 131.887 154.757 139.159 148.826 C 146.429 142.958 170.092 146.849 176.979 144.106 C 183.868 141.363 179.148 138.429 180.552 132.307 C 181.891 126.184 181.700 114.768 185.270 107.433 C 188.843 100.163 197.071 91.678 201.790 88.553 C 206.573 85.365 213.654 88.553 213.654 88.553 C 218.372 88.553 220.350 90.340 230.171 88.553 C 240.058 86.769 261.361 78.286 272.777 77.904 C 284.194 77.585 292.103 82.813 298.798 86.195 C 305.497 89.512 306.453 90.531 312.958 97.994 C 319.462 105.455 328.139 116.555 337.769 131.096 C 347.462 145.701 366.787 171.148 370.934 185.499 C 375.015 199.912 371.125 209.736 362.642 217.453 C 354.160 225.106 329.158 226.701 320.038 231.613 C 310.980 236.522 310.215 240.669 308.237 246.983 C 306.262 253.296 308.620 260.186 308.237 269.496 C 307.855 278.746 314.171 294.115 305.879 302.598 C 297.588 311.081 274.370 317.140 258.555 320.330 C 242.800 323.453 221.945 325.814 211.294 321.478 C 200.642 317.140 203.194 301.579 194.711 294.307 C 186.229 287.037 174.812 282.062 160.462 277.724 C 146.046 273.389 119.260 273.389 108.417 268.286 C 97.574 263.183 95.471 255.274 97.765 245.835 L 97.765 245.835 Z" fill="#ffd59e"/>
+<path d="M 186.483 244.368 C 184.762 235.949 172.132 221.344 171.113 211.266 C 170.220 201.254 175.640 190.985 180.615 184.095 C 185.527 177.208 194.201 175.421 200.705 169.873 C 207.212 164.387 214.482 156.287 219.648 150.995 C 224.751 145.638 226.920 139.131 231.447 137.984 C 235.976 136.836 240.121 142.895 246.819 143.914 C 253.515 144.871 262.762 140.344 271.693 143.914 C 280.558 147.422 293.761 156.287 300.074 165.154 C 306.325 174.019 308.939 186.073 309.513 197.107 C 310.087 208.141 308.111 222.300 303.582 231.422 C 299.055 240.478 293.952 246.537 282.279 251.512 C 270.671 256.421 246.436 257.380 233.807 260.951 C 221.180 264.521 215.312 272.558 206.638 272.750 C 197.963 273.004 185.718 267.264 181.762 262.163 C 177.809 256.995 188.270 252.850 186.483 244.368 L 186.483 244.368 Z" fill="#fff0ba"/></g>
+<path d="M168.4 169.7L147.6 198.3" class="e"/>
+<path d="M182.6 166.1L207.4 177.9" class="e"/>
+<path d="M147.3 213.9L160.7 234.1" class="e"/>
+<path d="M175.1 239.4L206.9 230.6" class="e"/>
+<path d="M216.0 218.5L216.0 191.5" class="e"/>
+<path d="M151.0 203.1L207.0 184.9" class="e"/>
+<path d="M168.6 154.2L144.3 119.0" class="e" marker-end="url(#ah)"/>
+<path d="M216.2 172.5L217.7 107.0" class="e" marker-end="url(#ah)"/>
+<path d="M221.8 174.4L241.3 148.7" class="e" marker-end="url(#ah)"/>
+<path d="M225.1 184.6L261.4 195.0" class="e" marker-end="url(#ah)"/>
+<path d="M134.3 200.4L92.9 170.5" class="e" marker-end="url(#ah)"/>
+<path d="M133.2 209.6L70.2 235.8" class="e" marker-end="url(#ah)"/>
+<path d="M162.8 250.9L151.7 281.7" class="e" marker-end="url(#ah)"/>
+<path d="M216.8 237.5L219.1 265.0" class="e" marker-end="url(#ah)"/>
+<path d="M139.5 100.6L146.3 56.9" class="e" marker-end="url(#ah)"/>
+<path d="M224.3 88.9L238.8 72.3" class="e" marker-end="url(#ah)"/>
+<path d="M84.5 154.5L85.5 135.0" class="e" marker-end="url(#ah)"/>
+<path d="M76.0 169.2L53.2 184.0" class="e" marker-end="url(#ah)"/>
+<path d="M138.7 293.9L118.8 297.8" class="e" marker-end="url(#ah)"/>
+<path d="M151.3 300.9L162.1 329.7" class="e" marker-end="url(#ah)"/>
+<path d="M225.2 230.3L261.3 239.3" class="e" marker-end="url(#ah)"/>
+<circle cx="174" cy="162" r="8.5" class="ob"/>
+<circle cx="142" cy="206" r="8.5" class="ob"/>
+<circle cx="166" cy="242" r="8.5" class="ob"/>
+<circle cx="216" cy="228" r="8.5" class="ob"/>
+<circle cx="216" cy="182" r="8.5" class="ob"/>
+<circle cx="138" cy="110" r="7.5" class="ow"/>
+<circle cx="218" cy="96" r="7.5" class="ow"/>
+<circle cx="248" cy="140" r="7.5" class="ow"/>
+<circle cx="272" cy="198" r="7.5" class="ow"/>
+<circle cx="84" cy="164" r="7.5" class="ow"/>
+<circle cx="60" cy="240" r="7.5" class="ow"/>
+<circle cx="148" cy="292" r="7.5" class="ow"/>
+<circle cx="220" cy="276" r="7.5" class="ow"/>
+<circle cx="148" cy="46" r="7.5" class="og"/>
+<circle cx="246" cy="64" r="7.5" class="og"/>
+<circle cx="86" cy="124" r="7.5" class="og"/>
+<circle cx="44" cy="190" r="7.5" class="og"/>
+<circle cx="108" cy="300" r="7.5" class="og"/>
+<circle cx="166" cy="340" r="7.5" class="og"/>
+<circle cx="272" cy="242" r="7.5" class="og"/>
+<ellipse cx="244" cy="190" rx="44" ry="19" transform="rotate(14 244 190)" fill="none" stroke="#123a7a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M286 174L349 128M286 210L349 232" stroke="#123a7a" stroke-width="1.8" stroke-dasharray="7 5"/>
+<rect x="349" y="22" width="305" height="295" rx="12" fill="#fff" stroke="#14286e" stroke-width="2"/>
+<text x="501" y="56" text-anchor="middle" class="t">Local structure transformation</text>
+<ellipse cx="412" cy="136" rx="27" ry="46" class="ctx"/><ellipse cx="454" cy="118" rx="14" ry="15" fill="#f6c6c3"/><polygon points="410.0,138.0 395.3,146.5 395.3,163.5 410.0,172.0 424.7,163.5 424.7,146.5" class="bd"/><path d="M410.0 141.7L398.5 148.4" class="bd"/><path d="M398.5 161.6L410.0 168.3" class="bd"/><path d="M421.5 161.6L421.5 148.4" class="bd"/><path d="M410.0 138.0L410 118L424 111" class="bd"/><path d="M410 118L397 111M407 122.5L394 115" class="bd"/><path d="M429 102L429 86M434 111L442 115" class="bd"/><text x="392" y="112" class="at" text-anchor="middle">O</text><text x="429" y="113" class="at" text-anchor="middle">N</text><text x="451" y="123" class="at">H</text><ellipse cx="567" cy="136" rx="27" ry="46" class="ctx"/><ellipse cx="609" cy="118" rx="18" ry="15" fill="#dcd0ee"/><polygon points="565.0,138.0 550.3,146.5 550.3,163.5 565.0,172.0 579.7,163.5 579.7,146.5" class="bd"/><path d="M565.0 141.7L553.5 148.4" class="bd"/><path d="M553.5 161.6L565.0 168.3" class="bd"/><path d="M576.5 161.6L576.5 148.4" class="bd"/><path d="M565.0 138.0L565 118L579 111" class="bd"/><path d="M565 118L552 111M562 122.5L549 115" class="bd"/><path d="M584 102L584 86M589 111L597 115" class="bd"/><text x="547" y="112" class="at" text-anchor="middle">O</text><text x="584" y="113" class="at" text-anchor="middle">N</text><text x="599" y="123" class="at">CH<tspan class="sub" dy="3">3</tspan></text>
+<path d="M468 135H530" stroke="#1d1d1d" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="412" y="207" text-anchor="middle" class="ts">Molecule A</text><text x="568" y="207" text-anchor="middle" class="ts">Molecule B</text>
+<path d="M368 222H636" stroke="#8a78c8" stroke-width="1.5" stroke-dasharray="7 5"/>
+<ellipse cx="405" cy="250" rx="15" ry="12" class="ctx"/><text x="432" y="255" class="ts">Shared structural context</text>
+<ellipse cx="398" cy="291" rx="14" ry="13" fill="#f6c6c3"/><text x="398" y="296" text-anchor="middle" class="at">H</text>
+<ellipse cx="438" cy="291" rx="15" ry="13" fill="#dcd0ee"/><text x="438" y="296" text-anchor="middle" class="at">CH<tspan class="sub" dy="3">3</tspan></text>
+<text x="470" y="296" class="ts">Local modification</text>
+<circle cx="365" cy="352" r="7.5" class="ob"/><text x="384" y="358" class="t">Original molecules</text>
+<circle cx="365" cy="386" r="7.5" class="ow"/><text x="384" y="392" class="t">Earlier-generated molecules</text>
+<circle cx="365" cy="420" r="7.5" class="og"/><text x="384" y="426" class="t">Later-generated molecules</text>
+<rect x="50" y="391" width="215" height="16" fill="url(#hp)"/><path d="M264 381L296 399L264 417Z" fill="#d23b25"/>
+<text x="162" y="436" text-anchor="middle" class="t" font-style="italic">Higher property</text></svg>
