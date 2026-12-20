@@ -47,16 +47,16 @@
 
 <section id="demo">
   <div class="wrap">
-    <figure class="demo">
+    <figure class="demo demo-tall">
       <img src="static/images/molworld_demo.gif"
-           alt="A molecule from ZINC250 is improved through five matched-molecular-pair edits, raising its DRD2 score from 0.52 to 1.00.">
+           alt="A molecule-transfer graph grows outward from a single known ZINC250 molecule as MolWorld adds verified matched-molecular-pair neighbours.">
     </figure>
     <figcaption class="narrow" style="text-align:center;margin-top:18px">
-      <b>One real search path, taken from a MolWorld run on ZINC250.</b>
-      Starting from a known ZINC250 compound scoring 0.52 on DRD2, five successive
-      matched-molecular-pair edits reach a molecule scoring 1.00. Every intermediate
-      is a real molecule with a verified MMP edge to the one before it, so the whole
-      path is a sequence a medicinal chemist could actually walk.
+      <b>A real region of a MolWorld run on ZINC250, growing round by round.</b>
+      The blue node is one molecule that already existed. Everything else was
+      generated and then admitted only because RDKit confirmed a matched-molecular-pair
+      edge to a molecule already in the graph. Colour runs from grey at a low DRD2
+      score to red at a high one.
     </figcaption>
   </div>
 </section>
@@ -285,6 +285,14 @@
     <figure style="margin-top:3.2em">
       <img src="static/images/docking_updated_Molworld.png" alt="Docking optimization results.">
       <figcaption class="narrow">Docking scores of MMP-connected molecules across the three targets.</figcaption>
+    </figure>
+
+    <figure style="margin-top:3.2em">
+      <img src="static/images/molworld_path.gif"
+           alt="Five matched-molecular-pair edits raise a molecule's DRD2 score from 0.52 to 1.00.">
+      <figcaption class="narrow"><b>One path through that graph, drawn as structures.</b>
+        Five successive MMP edits take a known ZINC250 compound from a DRD2 score of
+        0.52 to 1.00; the atoms each edit changes are highlighted.</figcaption>
     </figure>
 
     <figure style="margin-top:3.2em">

@@ -49,6 +49,9 @@ figcaption b{color:var(--ink); font-weight:600}
 .demo{background:var(--panel); border:1px solid var(--rule); border-radius:11px;
   padding:16px; margin-bottom:0}
 .demo img{border-radius:5px; background:#fff}
+.demo-tall{background:#0b1020; border-color:#1e2a4a; padding:0; max-width:392px;
+  margin-left:auto; margin-right:auto; overflow:hidden}
+.demo-tall img{background:#0b1020; border-radius:10px}
 
 /* ---- stats ---- */
 .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:0;
