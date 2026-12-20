@@ -22,9 +22,9 @@
   <div class="wrap">
     <span class="venue">ICLR 2027</span>
     <h1><span class="nm">MolWorld</span>: Molecule World Models<br>for Actionable Molecular Optimization</h1>
-    <p class="sub">A generated molecule is only useful if a chemist can get to it. MolWorld
-      optimizes molecules by growing a graph of verified local edits, so every candidate
-      keeps an explicit path back to a known compound.</p>
+    <p class="sub">MolWorld optimizes molecules by growing a graph of verified local structural
+      edits, so every candidate stays connected to known compounds through a traceable series of
+      modifications.</p>
 
     <p class="authors">
       <a href="https://yang-ch-iao.github.io/">Yang Qiao</a><sup>1</sup>,
@@ -50,7 +50,7 @@
       <img src="static/images/molworld-intro.svg"
            alt="A molecule-transfer graph expanding outward from original molecules toward higher property, with an inset showing a matched molecular pair: H replaced by CH3 on a shared scaffold.">
       <div class="intro-txt">
-        <h3>Optimize the graph, not the molecule</h3>
+        <h3>Molecular optimization as graph expansion</h3>
         <p>Optimization starts from known molecules (blue) and expands outward toward higher
           property.</p>
         <p>Each new molecule differs from a neighbour by one <b>matched molecular pair</b>
@@ -93,7 +93,7 @@
 <section id="method">
   <div class="wrap">
     <p class="eyebrow">Method</p>
-    <h2>Predict the expansion, then generate</h2>
+    <h2>MolWorld: world model-guided graph expansion</h2>
     <p class="mlead">MolWorld keeps a <b>molecule-transfer graph</b>: molecules connected by verified
       MMP edges, starting from a set of known compounds. Each round it decides which part of the
       graph to expand, generates new molecules there, and keeps only those that connect back. The
@@ -137,7 +137,6 @@
 <section id="results">
   <div class="wrap">
     <p class="eyebrow">Experiments</p>
-    <h2>Four questions, one case study</h2>
 
     <div class="rq">
       <p class="q">Q1 &nbsp;·&nbsp; Score and connectivity</p>
