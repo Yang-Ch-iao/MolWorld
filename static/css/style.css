@@ -1,7 +1,7 @@
 :root{
   --ink:#14181f; --body:#39414f; --muted:#6b7482; --rule:#e3e7ec;
   --bg:#ffffff; --panel:#f7f8fa; --accent:#d7263d; --good:#1b998b;
-  --max:1016px; --warm:#f7f4ee; --cool:#f1f5fb;
+  --max:1016px; 
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
