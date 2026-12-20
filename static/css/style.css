@@ -136,7 +136,6 @@ figcaption{margin-top:12px}
 .panel .cap{font-size:.9rem; color:var(--muted); margin-top:12px}
 .ph{margin:0 0 .6em; font-size:1.08rem}
 .setup{margin:18px 0 0}
-.modules{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:22px}
 .mod{background:#fff; border:1px solid #dde4ef; border-radius:14px; overflow:hidden; font-size:.95rem; line-height:1.6}
 .mh{display:flex; align-items:center; gap:10px; padding:14px 18px; color:#fff;
   font:650 1rem/1.3 "Inter",sans-serif}
@@ -147,4 +146,24 @@ figcaption{margin-top:12px}
 .mod ul{margin:0; padding:0 18px 18px 36px}
 .mod li{margin-top:.5em}
 .mod li b{color:var(--ink); font-weight:600}
-@media(max-width:860px){.modules{grid-template-columns:1fr}.panel{padding:18px}}
+@media(max-width:860px){.panel{padding:18px}}
+
+/* ---- v3 layout ---- */
+p,li,figcaption,.answer{text-wrap:pretty}
+#idea{padding:40px 0 48px}
+.intro{display:grid; grid-template-columns:minmax(0,2.1fr) minmax(0,1fr); gap:36px; align-items:center}
+.intro img{width:100%; height:auto; display:block}
+.intro-txt h3{margin:0 0 .6em; font-size:1.15rem}
+.intro-txt p{margin:0 0 .8em; font-size:1rem; line-height:1.62}
+.split{display:grid; grid-template-columns:var(--img) minmax(0,1fr); gap:28px; align-items:center}
+.panel.split{grid-template-columns:minmax(0,1fr) var(--img)}
+.split img,.stack img{width:100%; height:auto; display:block}
+.mod{margin-top:18px}
+.mod .split,.mod .stack{padding:22px 24px}
+.mod ul{margin:0; padding:0 0 0 1.1em}
+.mod li{margin:.25em 0 .55em}
+.mod .stack ul.cols{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin-top:18px; padding-left:1.1em}
+.round{font:650 .82rem/1 "Inter",sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:36px 0 0}
+.setup div span{display:block}
+@media(max-width:860px){.intro,.split,.panel.split{grid-template-columns:1fr}.mod .stack ul.cols{grid-template-columns:1fr}}
+.mod .stack img{max-width:760px; margin:0 auto}

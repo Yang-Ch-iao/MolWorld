@@ -46,15 +46,19 @@
 
 <section id="idea">
   <div class="wrap">
-    <figure style="max-width:900px;margin:0 auto">
+    <div class="intro">
       <img src="static/images/molworld-intro.svg"
            alt="A molecule-transfer graph expanding outward from original molecules toward higher property, with an inset showing a matched molecular pair: H replaced by CH3 on a shared scaffold.">
-      <figcaption>Optimization starts from known molecules (blue) and
-        expands outward toward higher property. Each new molecule differs from a
-        neighbour by one matched molecular pair (MMP): a shared structural context with a
-        single local modification. Reaching a high-property region therefore yields not just
-        an endpoint, but the series of edits that leads to it.</figcaption>
-    </figure>
+      <div class="intro-txt">
+        <h3>Optimize the graph, not the molecule</h3>
+        <p>Optimization starts from known molecules (blue) and expands outward toward higher
+          property.</p>
+        <p>Each new molecule differs from a neighbour by one <b>matched molecular pair</b>
+          (MMP): a shared structural context with a single local modification.</p>
+        <p>Reaching a high-property region therefore yields not just an endpoint, but the
+          series of edits that leads to it.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -92,59 +96,58 @@
     <h2>Predict the expansion, then generate</h2>
 
     <div class="panel">
-      <h3 class="ph">Problem: optimize a graph, not a single molecule</h3>
-      <p>Most optimizers return high-scoring molecules with no link to anything a chemist has
-        made. MolWorld instead grows a <b>molecule-transfer graph</b> that always stays connected
-        to the initial set, and asks one question each round: <b>which part of the graph should
-        we expand?</b> Trying every option with the real oracle is far too expensive, so a learned
-        world model predicts what each expansion would add before anything is generated.</p>
-      <div class="setup">
-        <div><b>State</b><span>The current graph: nodes are molecules, edges are verified MMP
-          relations.</span></div>
-        <div><b>Action</b><span>An <i>anchor context</i>: a small connected subgraph to generate
-          from.</span></div>
-        <div><b>Transition</b><span>New molecules that connect back to the graph through verified
-          MMP edges.</span></div>
+      <div>
+        <h3 class="ph">The setting: a growing molecule-transfer graph</h3>
+        <p>MolWorld keeps a graph of molecules connected by verified MMP edges, starting from a
+          set of known compounds. Each round it decides which part of the graph to expand,
+          generates new molecules there, and keeps only those that connect back.</p>
+        <div class="setup">
+          <div><b>State</b><span>The current graph.</span></div>
+          <div><b>Action</b><span>A small connected subgraph (a context) to expand.</span></div>
+          <div><b>Transition</b><span>New molecules linked back by verified MMP edges.</span></div>
+        </div>
       </div>
     </div>
 
-    <div class="panel">
-      <img src="static/images/molworld-framework-v6.png" alt="The MolWorld framework: world model-guided context selection, a context-conditioned generator, and MMP-verified graph update.">
-      <p class="cap">One round of MolWorld. The three numbered modules below follow the figure from left to right.</p>
+    <p class="round">One round has three steps</p>
+
+    <div class="mod m1">
+      <div class="mh"><span class="k">1</span>Choose where to expand: world model-guided context selection</div>
+      <div class="split" style="--img:58%">
+        <img src="static/images/fw-select.png" alt="Candidate contexts pass through graph and anchor encoders; a dynamics model predicts each expansion and a property scorer selects the top contexts.">
+        <ul>
+          <li>Candidate contexts are sampled from the current graph.</li>
+          <li>The <b>world model</b> predicts, in latent space, what expanding each context
+            would add. This part is <b>shared across all properties</b>.</li>
+          <li>A small <b>property scorer</b> ranks those predictions and keeps the top-ranked
+            contexts. Only this scorer is trained per target.</li>
+        </ul>
+      </div>
     </div>
 
-    <div class="modules">
-      <div class="mod m1">
-        <div class="mh"><span class="k">1</span>World model-guided context selection</div>
-        <p class="goal">Choose where in the graph to grow next.</p>
+    <div class="mod m2">
+      <div class="mh"><span class="k">2</span>Generate: context-conditioned generator</div>
+      <div class="split" style="--img:24%">
+        <img src="static/images/fw-generate.png" alt="Selected contexts are encoded with graph fusion and decoded into candidate molecules.">
         <ul>
-          <li><b>Candidate contexts</b> are proposed by connected-subgraph beam search with
-            repeated-use penalties.</li>
-          <li>The <b>molecule world model</b> embeds the current graph and each context, and its
-            dynamics model predicts the latent graph expansion that context would produce.
-            These dynamics are <b>property-independent</b>.</li>
-          <li>A small <b>property scorer</b> ranks the predicted expansions and keeps the top
-            contexts. Only this head is retrained for a new objective.</li>
+          <li>The generator reads the molecules and MMP relations inside each selected
+            context.</li>
+          <li>It proposes new molecules that continue the local edit pattern, so candidates
+            are close neighbours of the context, not unrelated structures.</li>
         </ul>
       </div>
-      <div class="mod m2">
-        <div class="mh"><span class="k">2</span>Context-conditioned generator</div>
-        <p class="goal">Turn a selected context into new molecules.</p>
-        <ul>
-          <li>A T5 encoder–decoder with a GNN fusion module reads the SMILES and MMP relations
-            inside the context.</li>
-          <li>It proposes molecules that complete the local transformation pattern, so outputs
-            are natural neighbours of the context rather than unrelated structures.</li>
-        </ul>
-      </div>
-      <div class="mod m3">
-        <div class="mh"><span class="k">3</span>Verified graph update</div>
-        <p class="goal">Decide which candidates may join the graph.</p>
-        <ul>
-          <li>Candidates are checked for validity, deduplicated and scored by the oracle.</li>
-          <li>A candidate is added only if RDKit finds an MMP edge to a molecule already in the
-            graph, so reachability is guaranteed by verification, not predicted.</li>
-          <li>The updated graph is the state for the next round.</li>
+    </div>
+
+    <div class="mod m3">
+      <div class="mh"><span class="k">3</span>Verify and grow the graph</div>
+      <div class="stack">
+        <img src="static/images/fw-update.png" alt="Candidates go through validity check, property evaluation and MMP validation before the graph is updated.">
+        <ul class="cols">
+          <li>Candidates are checked for validity, deduplicated and scored by the property
+            oracle.</li>
+          <li>A candidate joins the graph only if an MMP edge to an existing molecule is
+            verified, so every molecule stays reachable.</li>
+          <li>The updated graph is the starting point for the next round.</li>
         </ul>
       </div>
     </div>
